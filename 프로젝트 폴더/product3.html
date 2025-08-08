@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>피오래-아이보리 - 바투 프리미엄 소파</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>피오래-아이보리</h1>
+        <a href="index.html" class="btn">← 메인으로</a>
+    </header>
+
+    <main>
+        <img src="img/sofa3.jpg" alt="피오래-아이보리" style="width:300px;">
+        <p>밝고 부드러운 색감이 돋보이는 피오래-아이보리 소파입니다.</p>
+
+        <h3>고객 리뷰</h3>
+        <div id="reviews"></div>
+
+        <h3>리뷰 작성</h3>
+        <textarea id="reviewText" placeholder="리뷰를 작성하세요"></textarea><br>
+        <button onclick="addReview()">리뷰 등록</button>
+    </main>
+
+    <script>
+        function addReview() {
+            const text = document.getElementById("reviewText").value;
+            if (text.trim() !== "") {
+                let reviews = JSON.parse(localStorage.getItem("reviews_sofa3") || "[]");
+                reviews.push(text);
+                localStorage.setItem("reviews_sofa3", JSON.stringify(reviews));
+                document.getElementById("reviewText").value = "";
+                showReviews();
+            }
+        }
+        function showReviews() {
+            let reviews = JSON.parse(localStorage.getItem("reviews_sofa3") || "[]");
+            document.getElementById("reviews").innerHTML = reviews.map(r => `<p>• ${r}</p>`).join("");
+        }
+        showReviews();
+    </script>
+</body>
+</html>
